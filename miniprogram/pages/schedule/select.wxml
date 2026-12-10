@@ -1,0 +1,46 @@
+<view class="page page-bottom">
+  <view class="card row gap16">
+    <view class="avatar">{{initial}}</view>
+    <view class="grow">
+      <view class="strong">{{doctorName}} <text class="muted small">{{title}}</text></view>
+      <view class="muted">请选就诊日期与时段，号源以提交时为准</view>
+    </view>
+  </view>
+
+  <scroll-view class="date-scroll" scroll-x>
+    <view class="date-list">
+      <view wx:for="{{dates}}" wx:key="date" class="date-chip {{activeDate === item.date ? 'active' : ''}}" bindtap="onDateChange" data-date="{{item.date}}">
+        <view class="date-label">{{item.label}}</view>
+        <view class="date-week">{{item.week}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view wx:for="{{groups}}" wx:key="period">
+    <view class="section-head">
+      <view class="title">{{item.label}}号源</view>
+      <view class="muted small">{{item.items.length}} 个批次</view>
+    </view>
+    <view wx:if="{{!item.items.length}}" class="card card-tight muted">暂无{{item.label}}号源</view>
+    <view wx:for="{{item.items}}" wx:for-item="schedule" wx:key="id" class="card card-tight">
+      <view class="row between" bindtap="onScheduleTap" data-id="{{schedule.id}}">
+        <view>
+          <view class="strong">{{schedule.startTime}} - {{schedule.endTime}}</view>
+          <view class="muted">共 {{schedule.totalSlots}} 个号源 · 已约 {{schedule.bookedSlots}}</view>
+        </view>
+        <view class="col" style="align-items:flex-end">
+          <text class="tag {{schedule.availableSlots > 0 ? 'tag-booked' : 'tag-cancelled'}}">{{schedule.availableSlots > 0 ? '余号 ' + schedule.availableSlots : '已满'}}</text>
+          <text class="muted tiny" style="margin-top:8rpx">{{expandedId === schedule.id ? '收起 ▲' : '选时段 ▼'}}</text>
+        </view>
+      </view>
+      <view wx:if="{{expandedId === schedule.id}}" class="slot-grid">
+        <view wx:for="{{slots}}" wx:for-item="slot" wx:key="time" class="slot {{slot.selected ? 'selected' : ''}}" bindtap="onSlotTap" data-item="{{slot}}">{{slot.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="fixed-bottom">
+    <view wx:if="{{selected}}" class="muted" style="margin-bottom:12rpx">已选：{{selected.label}}（约 ¥{{amount}}）</view>
+    <button class="btn-primary block" hover-class="btn-hover" bindtap="onNext">下一步 · 确认挂号</button>
+  </view>
+</view>

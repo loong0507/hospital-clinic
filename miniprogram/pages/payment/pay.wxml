@@ -1,0 +1,34 @@
+<view class="page">
+  <view wx:if="{{paid}}" class="card success-panel">
+    <view class="success-icon">✓</view>
+    <view class="strong" style="font-size:34rpx">支付成功</view>
+    <view class="muted" style="margin-top:12rpx">挂号单 {{regNo}} 已确认</view>
+    <view class="muted">支付单号 {{payNo}}</view>
+    <view class="row gap16" style="justify-content:center;margin-top:40rpx">
+      <button class="btn-ghost btn-sm" bindtap="goList">查看预约</button>
+      <button class="btn-primary btn-sm" bindtap="goQueue">候诊叫号</button>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view class="notice-bar {{expired ? 'warn-text' : ''}}">
+      {{expired ? '订单已过期，请重新预约号源' : '请在 ' + countdown + ' 内完成支付，超时号源自动释放'}}
+    </view>
+
+    <view class="card">
+      <view class="section-title">订单信息</view>
+      <view class="detail-row"><view class="label">挂号单号</view><view class="value">{{regNo}}</view></view>
+      <view class="detail-row"><view class="label">支付金额</view><view class="value danger-text strong">¥ {{amount}}</view></view>
+      <view class="detail-row"><view class="label">支付方式</view><view class="value">模拟支付（MOCK）</view></view>
+      <view class="detail-row"><view class="label">支付时限</view><view class="value countdown">{{countdown}}</view></view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">支付说明</view>
+      <view class="muted">本系统为毕业设计演示项目，不接入真实微信支付，也不会产生实际扣款。支付后挂号单状态由「待支付」流转为「已预约」。</view>
+    </view>
+
+    <button class="btn-primary block {{expired ? 'disabled' : ''}}" hover-class="btn-hover" disabled="{{expired}}" bindtap="onPay">确认支付 ¥{{amount}}</button>
+    <button class="btn-ghost block" bindtap="goHome">返回首页</button>
+  </block>
+</view>

@@ -1,9 +1,11 @@
 # Git + GitHub 协作操作手册
 
-> 项目：基于微信小程序的校医院门诊服务系统
-> 仓库地址：`https://github.com/loong0507/hospital-clinic`
-> 适用：A 张铭龙（患者端）／B 朱胜伟（医生端/后台）
+> 项目：基于微信小程序的校医院门诊服务系统  
+> 仓库地址：`https://github.com/loong0507/hospital-clinic`  
+> 适用：A 张铭龙（患者端）／B 朱胜伟（医生端/后台）  
 > 说明：两人各存一份，所有命令在 Git Bash（或 PyCharm 内置终端）中执行
+
+
 
 ---
 
@@ -157,12 +159,12 @@ git push origin main
 
 ## 四、分支说明
 
-| 分支 | 用途 | 谁可以改 |
-|---|---|---|
-| `main` | 可运行版本，答辩用 | 只从 dev 合并，不直接提交 |
-| `dev` | 联调分支，两人最新进度 | 通过 PR 或 merge 合入 |
-| `feat/patient` | A 的开发分支 | A |
-| `feat/doctor` | B 的开发分支 | B |
+| 分支             | 用途          | 谁可以改             |
+| -------------- | ----------- | ---------------- |
+| `main`         | 可运行版本，答辩用   | 只从 dev 合并，不直接提交  |
+| `dev`          | 联调分支，两人最新进度 | 通过 PR 或 merge 合入 |
+| `feat/patient` | A 的开发分支     | A                |
+| `feat/doctor`  | B 的开发分支     | B                |
 
 ---
 
@@ -188,6 +190,7 @@ git push origin main
 4. `git push`
 
 **预防胜于治疗**：
+
 - 每天开工先 `git pull origin dev`
 - 改 `settings.py` 或接口字典前在微信里跟对方说一声
 - 收工前一定 `git commit` + `git push`，别攒一堆改动
@@ -196,18 +199,18 @@ git push origin main
 
 ## 六、常用命令速查
 
-| 命令 | 作用 |
-|---|---|
-| `git status` | 看当前改了哪些文件 |
-| `git log --oneline` | 看提交历史 |
-| `git branch` | 看本地分支 |
-| `git branch -a` | 看所有分支（含远程） |
-| `git checkout -b 分支名` | 新建并切换分支 |
-| `git diff` | 看改动内容 |
-| `git pull origin dev` | 拉取并合并 dev 的最新改动 |
-| `git push origin 分支名` | 推送到远程 |
-| `git stash` | 临时存起当前改动（切换分支前用） |
-| `git stash pop` | 恢复临时存起的改动 |
+| 命令                    | 作用               |
+| --------------------- | ---------------- |
+| `git status`          | 看当前改了哪些文件        |
+| `git log --oneline`   | 看提交历史            |
+| `git branch`          | 看本地分支            |
+| `git branch -a`       | 看所有分支（含远程）       |
+| `git checkout -b 分支名` | 新建并切换分支          |
+| `git diff`            | 看改动内容            |
+| `git pull origin dev` | 拉取并合并 dev 的最新改动  |
+| `git push origin 分支名` | 推送到远程            |
+| `git stash`           | 临时存起当前改动（切换分支前用） |
+| `git stash pop`       | 恢复临时存起的改动        |
 
 ---
 

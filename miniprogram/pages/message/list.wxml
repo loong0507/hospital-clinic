@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:key="key" class="tab {{activeTab === item.key ? 'active' : ''}}" bindtap="onTabChange" data-key="{{item.key}}">{{item.label}}</view>
+  </view>
+
+  <view wx:for="{{list}}" wx:key="id" class="card card-tight" bindtap="onItemTap" data-id="{{item.id}}">
+    <view class="row between">
+      <view class="row gap12">
+        <view wx:if="{{!item.isRead}}" class="unread-dot"></view>
+        <text class="strong">{{item.title}}</text>
+      </view>
+      <text class="tag tag-booked">{{item.typeText}}</text>
+    </view>
+    <view class="muted" style="margin-top:10rpx">{{item.content}}</view>
+    <view class="muted tiny" style="margin-top:10rpx">{{item.timeText}}</view>
+  </view>
+
+  <view wx:if="{{!list.length && !loading}}" class="empty">
+    <text class="empty-icon">✉</text>
+    <view>暂无消息</view>
+    <button class="btn-ghost btn-sm" style="margin-top:24rpx" bindtap="goHome">返回首页</button>
+  </view>
+</view>

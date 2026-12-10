@@ -1,0 +1,42 @@
+<view wx:if="{{doctor}}" class="page page-bottom">
+  <view class="card">
+    <view class="row gap16">
+      <view class="avatar avatar-lg">{{initial}}</view>
+      <view class="grow">
+        <view class="row gap12">
+          <text class="detail-name">{{doctor.name}}</text>
+          <text class="muted">{{doctor.title}}</text>
+        </view>
+        <view class="muted" style="margin-top:8rpx">{{doctor.departmentName}}</view>
+        <view style="margin-top:12rpx">
+          <text class="tag {{doctor.status === 'ON_DUTY' ? 'tag-booked' : 'tag-cancelled'}}">{{statusText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">擅长方向</view>
+    <view class="content-text">{{doctor.specialty || '暂无说明'}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">医生简介</view>
+    <view class="content-text">{{doctor.introduction || '暂无简介'}}</view>
+  </view>
+
+  <view class="card">
+    <view class="detail-row">
+      <view class="label">所属科室</view>
+      <view class="value primary-text" bindtap="goDepartments">{{doctor.departmentName}} ›</view>
+    </view>
+    <view class="detail-row">
+      <view class="label">出诊状态</view>
+      <view class="value">{{statusText}}</view>
+    </view>
+  </view>
+
+  <view class="fixed-bottom">
+    <button class="btn-primary block" hover-class="btn-hover" bindtap="goSchedule">选择号源预约</button>
+  </view>
+</view>

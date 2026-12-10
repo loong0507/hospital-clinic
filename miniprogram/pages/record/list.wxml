@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="notice-bar">就诊记录由医生端书写病历后生成，内容仅供本人查看。</view>
+
+  <view wx:for="{{list}}" wx:key="recordId" class="card card-tight" bindtap="onItemTap" data-id="{{item.recordId}}">
+    <view class="row between">
+      <view class="strong">{{item.departmentName}} · {{item.doctorName}}</view>
+      <view class="muted small">{{item.visitDate}}</view>
+    </view>
+    <view class="muted" style="margin-top:12rpx">诊断：{{item.diagnosis}}</view>
+    <view class="muted tiny" style="margin-top:8rpx">挂号单 {{item.regId}} · 查看详情 ›</view>
+  </view>
+
+  <view wx:if="{{!list.length && !loading}}" class="empty">
+    <text class="empty-icon">▤</text>
+    <view>暂无就诊记录</view>
+    <button class="btn-ghost btn-sm" style="margin-top:24rpx" bindtap="goHome">返回首页</button>
+  </view>
+
+  <view wx:if="{{showDetail && current}}" class="toast-cover" bindtap="hideDetail">
+    <view class="modal-sheet" catchtap="noop">
+      <view class="section-title">就诊记录详情</view>
+      <view class="detail-row"><view class="label">就诊日期</view><view class="value">{{current.visitDate}}</view></view>
+      <view class="detail-row"><view class="label">科室 / 医生</view><view class="value">{{current.departmentName}} · {{current.doctorName}}</view></view>
+      <view class="detail-row"><view class="label">主诉</view><view class="value">{{current.chiefComplaint || '—'}}</view></view>
+      <view class="detail-row"><view class="label">诊断</view><view class="value">{{current.diagnosis || '—'}}</view></view>
+      <view class="detail-row"><view class="label">医嘱</view><view class="value">{{current.advice || '—'}}</view></view>
+      <view class="detail-row"><view class="label">处方</view><view class="value">{{current.prescription || '—'}}</view></view>
+      <button class="btn-ghost block" bindtap="hideDetail">关闭</button>
+    </view>
+  </view>
+</view>

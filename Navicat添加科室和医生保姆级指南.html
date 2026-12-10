@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navicat 添加科室和医生 · 保姆级指南</title>
+<style>
+  :root{
+    --primary:#2563eb; --primary-light:#eff6ff; --success:#16a34a; --success-light:#f0fdf4;
+    --warn:#d97706; --warn-light:#fffbeb; --danger:#dc2626; --danger-light:#fef2f2;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#f8fafc; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;font-size:15px}
+  .wrap{max-width:980px;margin:0 auto;padding:32px 20px 80px}
+  header{background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;border-radius:18px;padding:36px 34px;margin-bottom:28px;box-shadow:0 8px 24px rgba(37,99,235,.18)}
+  header h1{margin:0 0 8px;font-size:28px}
+  header p{margin:0;opacity:.92;font-size:15px}
+  .badge{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 12px;font-size:12px;margin-right:8px}
+  h2{font-size:21px;margin:36px 0 14px;padding-left:12px;border-left:4px solid var(--primary)}
+  h3{font-size:17px;margin:24px 0 10px;color:#111827}
+  p{margin:8px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .step{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#111827;margin-bottom:6px}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;font-size:15px;flex:none}
+  .note{background:var(--primary-light);border-left:4px solid var(--primary);border-radius:8px;padding:12px 16px;margin:14px 0}
+  .warn{background:var(--warn-light);border-left:4px solid var(--warn);border-radius:8px;padding:12px 16px;margin:14px 0}
+  .danger{background:var(--danger-light);border-left:4px solid var(--danger);border-radius:8px;padding:12px 16px;margin:14px 0}
+  .ok{background:var(--success-light);border-left:4px solid var(--success);border-radius:8px;padding:12px 16px;margin:14px 0}
+  code{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:5px;padding:1px 6px;font-family:Consolas,Monaco,monospace;font-size:13px;color:#0f172a}
+  pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.65}
+  pre code{background:none;border:none;color:inherit;padding:0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#f1f5f9;font-weight:600}
+  tr:nth-child(even) td{background:#fafafa}
+  .tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600}
+  .tag-req{background:#fee2e2;color:#b91c1c}
+  .tag-opt{background:#e0f2fe;color:#0369a1}
+  .tag-fix{background:#dcfce7;color:#15803d}
+  .flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0}
+  .flow .box{background:#fff;border:2px solid var(--primary);border-radius:10px;padding:10px 18px;text-align:center;font-weight:600}
+  .flow .box small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+  .flow .arrow{color:var(--primary);font-size:22px;font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .mini{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .mini b{color:var(--primary)}
+  .ck{list-style:none;padding-left:0}
+  .ck li{padding:6px 0 6px 30px;position:relative}
+  .ck li:before{content:"✓";position:absolute;left:4px;color:var(--success);font-weight:700}
+  ol,ul{padding-left:24px}
+  li{margin:4px 0}
+  .q{font-weight:700;color:#111827}
+  .footer{text-align:center;color:var(--muted);font-size:13px;margin-top:44px}
+  .copy{background:#fff;border:1px dashed var(--primary);border-radius:8px;padding:10px 14px;font-family:Consolas,monospace;font-size:13px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div><span class="badge">校医院门诊服务系统 · 毕设</span><span class="badge">数据库操作</span></div>
+  <h1>Navicat 添加科室和医生 · 保姆级指南</h1>
+  <p>从零开始，一步一步在 Navicat 里给系统新增科室、医生和号源。每一步都标明填什么、为什么、错了会怎样。</p>
+</header>
+
+<div class="note">
+  <b>先建立一个最重要的观念：</b>小程序里看到的"科室"和"医生"，本质上是数据库 <code>hospital</code> 库里三张表的数据。你在 Navicat 里改的就是这三张表，改完小程序刷新就能看到——<b>不需要改任何代码</b>。
+</div>
+
+<h2>一、先搞懂三张表的关系（2 分钟）</h2>
+
+<div class="flow">
+  <div class="box">department<small>科室表</small></div>
+  <div class="arrow">←</div>
+  <div class="box">doctor<small>医生表（外键关联科室）</small></div>
+  <div class="arrow">←</div>
+  <div class="box">schedule<small>号源表（外键关联医生）</small></div>
+</div>
+
+<p>用一个生活化的比喻：科室是"诊室"，医生是"坐诊的人"，号源是"这个人哪天上午/下午能挂多少个号"。三者是层层包含关系：</p>
+
+<ul>
+  <li><b>department（科室表）</b>：存"内科、外科、口腔科"这些科室，每个科室有一个唯一的 <code>code</code>。</li>
+  <li><b>doctor（医生表）</b>：存医生信息，通过 <code>department_id</code> 指明他属于哪个科室。</li>
+  <li><b>schedule（号源表）</b>：存"某医生某天上午/下午有多少号"，通过 <code>doctor_id</code> 指明属于哪个医生。</li>
+</ul>
+
+<div class="danger">
+  <b>⚠️ 这里是最容易踩的坑，请务必记住：</b>只添加科室和医生，<b>不加号源（schedule 表）</b>，学生在小程序里点进这个医生会看到"暂无号源"，根本挂不了号。<b>三张表必须都加，流程才算完整。</b>
+</div>
+
+<h2>二、准备工作</h2>
+
+<div class="card">
+  <div class="step"><span class="num">0</span>打开数据库</div>
+  <ol>
+    <li>打开 Navicat，双击左侧连接（MySQL 5.7，本机 localhost）。</li>
+    <li>展开 <code>hospital</code> 库 → 展开"表"，你会看到 <code>department</code>、<code>doctor</code>、<code>schedule</code> 等 12 张表。</li>
+    <li>双击表名可以打开数据浏览窗口；本指南全程用<b>表格界面</b>操作，不需要写 SQL（可选的快捷方式在最后一节）。</li>
+  </ol>
+  <div class="note">不知道怎么连数据库？回看之前的 Navicat 连接步骤：主机 <code>localhost</code>、端口 <code>3306</code>、用户 <code>root</code>、密码是你自己设的、数据库 <code>hospital</code>。</div>
+</div>
+
+<h2>三、第一步：添加科室（department 表）</h2>
+
+<div class="card">
+  <div class="step"><span class="num">1</span>打开 department 表，点"+"新增一行</div>
+  <p>双击 <code>department</code> 表 → 点底部工具栏的 <b>"+"（新增记录）</b> 图标，会出现一行空白。依次填写下面这些列：</p>
+
+  <table>
+    <tr><th>列名</th><th>填什么</th><th>要求</th><th>举例</th></tr>
+    <tr><td><code>name</code></td><td>科室名称</td><td><span class="tag tag-req">必填</span>最多 32 字</td><td>儿科</td></tr>
+    <tr><td><code>code</code></td><td>科室编码</td><td><span class="tag tag-req">必填·唯一</span>不能和现有重复</td><td>ERKE</td></tr>
+    <tr><td><code>description</code></td><td>科室简介</td><td><span class="tag tag-opt">选填</span></td><td>儿童常见病与生长发育咨询</td></tr>
+    <tr><td><code>location</code></td><td>诊室位置</td><td><span class="tag tag-opt">选填</span></td><td>门诊楼 5 楼</td></tr>
+    <tr><td><code>sort</code></td><td>排序号</td><td><span class="tag tag-fix">建议填 4</span>数字越小越靠前</td><td>4</td></tr>
+  </table>
+
+  <div class="warn">
+    <b>⚠️ <code>code</code> 是全表唯一的，绝对不能和现有重复。</b>已有的三个是 <code>NEIKE</code>（内科）、<code>WAIKE</code>（外科）、<code>KOUQIANG</code>（口腔科）。新科室请用拼音，比如儿科 <code>ERKE</code>、眼科 <code>YANKE</code>。重复了 Navicat 会直接报错，提示 Duplicate entry。
+  </div>
+
+  <p>填完后点工具栏的 <b>"√"（保存 / Post）</b> 按钮提交。看到行前面的铅笔图标消失，说明保存成功。</p>
+
+  <div class="note">
+    <b>为什么 <code>id</code> 列不用填？</b>它是自增主键，Navicat 留空时数据库会自动生成。记下这一行自动生成的 <code>id</code> 值（比如 <code>4</code>），下一步加医生时要填它。
+  </div>
+</div>
+
+<h2>四、第二步：添加医生（doctor 表）</h2>
+
+<div class="card">
+  <div class="step"><span class="num">2</span>打开 doctor 表，点"+"新增一行</div>
+  <p>逐列填写：</p>
+
+  <table>
+    <tr><th>列名</th><th>填什么</th><th>要求</th><th>举例</th></tr>
+    <tr><td><code>department_id</code></td><td>所属科室的 id</td><td><span class="tag tag-req">必填</span>填上一步记下的 id</td><td>4</td></tr>
+    <tr><td><code>name</code></td><td>医生姓名</td><td><span class="tag tag-req">必填</span>最多 32 字</td><td>王小明</td></tr>
+    <tr><td><code>title</code></td><td>职称</td><td><span class="tag tag-req">必填·只能三选一</span>见下方说明</td><td>主治医师</td></tr>
+    <tr><td><code>avatar</code></td><td>头像地址</td><td><span class="tag tag-opt">选填</span>留空即可</td><td>（留空）</td></tr>
+    <tr><td><code>introduction</code></td><td>医生简介</td><td><span class="tag tag-opt">选填</span></td><td>从事儿科临床多年……</td></tr>
+    <tr><td><code>specialty</code></td><td>擅长领域</td><td><span class="tag tag-opt">选填</span>会显示在医生卡片上</td><td>呼吸道感染、消化不适</td></tr>
+    <tr><td><code>status</code></td><td>出诊状态</td><td><span class="tag tag-req">必填·只能二选一</span></td><td>ON_DUTY</td></tr>
+  </table>
+
+  <div class="danger">
+    <b>⚠️ <code>title</code>（职称）只能写这三种之一，写错挂号费会变 15 元：</b>
+    <table style="margin-top:8px">
+      <tr><th>写法</th><th>挂号费</th></tr>
+      <tr><td><code>主任医师</code></td><td>25 元</td></tr>
+      <tr><td><code>副主任医师</code></td><td>20 元</td></tr>
+      <tr><td><code>主治医师</code></td><td>15 元</td></tr>
+    </table>
+    不要写"医师""教授""副主任"这种简称或别的词，系统识别不了就会按默认的 15 元收。这三个字必须一模一样。
+  </div>
+
+  <div class="warn">
+    <b>⚠️ <code>status</code> 只能填 <code>ON_DUTY</code>（在岗）或 <code>OFF_DUTY</code>（停诊）。</b>填成中文"在岗"或其它值虽然能存进去，但小程序上的状态文字会异常。想让一个医生暂时不接诊，把他改成 <code>OFF_DUTY</code> 就行，<b>不要直接删除医生</b>。
+  </div>
+
+  <p>填完点 <b>"√" 保存</b>，记下这行自动生成的 <code>id</code>（比如 <code>7</code>），下一步加号源要用。</p>
+</div>
+
+<h2>五、第三步：添加号源（schedule 表）—— 最关键</h2>
+
+<div class="card">
+  <div class="step"><span class="num">3</span>打开 schedule 表，给医生加出诊时段</div>
+  <p>这一步决定这个医生"哪天、上午还是下午、能挂多少个号"。系统现有种子数据是：<b>每个医生生成未来 7 天、每天上午和下午各一条号源，每半天 10 个号</b>。照着这个规格加就不会出错。</p>
+
+  <p><b>你需要为这个医生的每一天、每个半天各加一行。</b>比如要让他明天全天可挂号，就加 2 行；要加未来 7 天，就加 14 行。先照着下面这行填一条试试：</p>
+
+  <table>
+    <tr><th>列名</th><th>填什么</th><th>要求</th><th>示例值（明天上午）</th></tr>
+    <tr><td><code>doctor_id</code></td><td>医生的 id</td><td><span class="tag tag-req">必填</span>第二步记下的</td><td>7</td></tr>
+    <tr><td><code>department_id</code></td><td>科室的 id</td><td><span class="tag tag-req">必填</span>第一步记下的</td><td>4</td></tr>
+    <tr><td><code>work_date</code></td><td>出诊日期</td><td><span class="tag tag-req">必填</span>格式 <code>YYYY-MM-DD</code></td><td>2026-12-05</td></tr>
+    <tr><td><code>period</code></td><td>上午/下午</td><td><span class="tag tag-req">必填</span>只能 <code>AM</code> 或 <code>PM</code></td><td>AM</td></tr>
+    <tr><td><code>start_time</code></td><td>开始时间</td><td><span class="tag tag-fix">照抄</span></td><td>08:30:00</td></tr>
+    <tr><td><code>end_time</code></td><td>结束时间</td><td><span class="tag tag-fix">照抄</span></td><td>12:00:00</td></tr>
+    <tr><td><code>total_slots</code></td><td>总号数</td><td><span class="tag tag-fix">建议 10</span></td><td>10</td></tr>
+    <tr><td><code>booked_slots</code></td><td>已约数</td><td><span class="tag tag-req">必须填 0</span></td><td>0</td></tr>
+    <tr><td><code>status</code></td><td>号源状态</td><td><span class="tag tag-req">必填</span>只能 <code>OPEN</code></td><td>OPEN</td></tr>
+  </table>
+
+  <div class="note">
+    <b>下午那条怎么填？</b>只需把 <code>period</code> 改成 <code>PM</code>、<code>start_time</code> 改成 <code>14:00:00</code>、<code>end_time</code> 改成 <code>17:30:00</code>，其它列不变。
+  </div>
+
+  <div class="danger">
+    <b>⚠️ 三个硬性规则，违反会出错：</b>
+    <ol style="margin:6px 0">
+      <li><b><code>booked_slots</code> 一定要填 0</b>，不能留空。留空会导致前端计算"剩余号数"时出错。</li>
+      <li><b><code>work_date</code> 必须是将来的日期</b>。小程序只显示从今天起 7 天内的号源，填过去的日期看不到。</li>
+      <li><b>同一个医生的"同一天 + 同一时段（AM/PM）"只能有一条记录</b>。数据库有唯一约束，重复添加会报错。想加号就改 <code>total_slots</code>，不要新增行。</li>
+    </ol>
+  </div>
+
+  <div class="warn">
+    <b>小知识：</b>小程序里学生点开某个时段后看到的"09:00、09:30、10:00……"这些具体时间点，<b>不是数据库里存的</b>，而是前端根据 <code>start_time</code> 到 <code>end_time</code> 每 30 分钟自动切出来的。所以只要起止时间填对，时间点自然就对。
+  </div>
+</div>
+
+<h2>六、第四步：验证是否成功</h2>
+
+<div class="card">
+  <ol>
+    <li>确认后端服务正在运行（PyCharm 里那个 <b>1 Django服务</b> 配置在跑着，8000 端口有监听）。</li>
+    <li>微信开发者工具里点 <b>编译（Ctrl+B）</b>，让小程序重新加载。</li>
+    <li>进首页 → 看"常用科室"是否出现新科室（<b>注意：首页只显示前 5 个科室</b>，如果你加的科室排第 6 以后，首页看不到，但"预约挂号"的科室列表页能看到）。</li>
+    <li>进入新科室 → 找到新医生 → 点进去选号源 → 能看到日期和可点的时间段，就说明三张表都配对了。</li>
+    <li>如果没看到新数据，在小程序里<b>下拉刷新</b>或重新进一次页面——接口是实时查库的，不需要重启后端。</li>
+  </ol>
+
+  <div class="ok">
+    <b>✅ 快速自检清单：</b>
+    <ul class="ck" style="margin-bottom:0">
+      <li>科室列表能看到新科室 → department 表 OK</li>
+      <li>科室里能看到新医生 → doctor 表的 department_id 填对了</li>
+      <li>医生详情页能打开 → doctor 表数据完整</li>
+      <li>号源页有日期、能选时间段 → schedule 表 OK（最关键）</li>
+      <li>挂号费显示符合职称 → title 写法正确</li>
+    </ul>
+  </div>
+</div>
+
+<h2>七、常见问题速查</h2>
+
+<div class="card">
+  <p class="q">Q1：保存时报错 "Duplicate entry ... for key 'code'"？</p>
+  <p>科室 <code>code</code> 重复了。换一个拼音编码，比如 <code>ERKE2</code>。这是唯一约束在保护数据。</p>
+
+  <p class="q">Q2：小程序点进医生，显示"暂无号源"或号源列表空白？</p>
+  <p>九成是 <b>schedule 表没加数据</b>，或者 <code>work_date</code> 填的是过去日期、<code>status</code> 不是 <code>OPEN</code>、<code>booked_slots</code> 留空。对照第五节逐列检查。</p>
+
+  <p class="q">Q3：挂号费显示 15 元，但我填的是副主任？</p>
+  <p><code>title</code> 必须完整写成 <code>副主任医师</code>，写成"副主任""副高"都会掉到默认 15 元。改这一列保存即可。</p>
+
+  <p class="q">Q4：新科室在首页看不到？</p>
+  <p>首页"常用科室"只取前 5 个。去"预约挂号"页的科室列表看，那里显示全部。想让新科室排在前面，把它的 <code>sort</code> 改小（比如 1）。</p>
+
+  <p class="q">Q5：我想让某个医生暂时不接诊，怎么弄？</p>
+  <p>把 <code>doctor.status</code> 改成 <code>OFF_DUTY</code>，或把 <code>schedule.status</code> 改成 <code>CLOSED</code>。<b>千万不要直接删医生</b>——医生被挂号单引用，删除可能连带破坏历史数据。</p>
+
+  <p class="q">Q6：已经挂过号的医生，我能改他的名字/职称吗？</p>
+  <p>能改，但<b>历史挂号单上显示的医生名会跟着变</b>（因为挂号单存的是医生 id，查询时实时取医生姓名）。如果不想影响历史记录，答辩前就把医生信息定好。</p>
+
+  <p class="q">Q7：执行了 flush 或重新 seed，我加的数据没了？</p>
+  <p>正常的。<code>flush</code> 会清空所有表，<code>seed</code> 只重建那 3 科室 6 医生。<b>答辩前不要执行这两个命令</b>，否则手动加的科室医生会被清空。</p>
+</div>
+
+<h2>八、可选：用 SQL 一次搞定（更快）</h2>
+
+<div class="card">
+  <p>如果你愿意写 SQL，可以在 Navicat 里点"查询"→"新建查询"，粘贴下面这段，把科室名、医生名、日期改成你自己的，点运行。<b>注意 <code>code</code> 别和现有重复。</b></p>
+
+  <p><b>1）加科室：</b></p>
+  <pre><code>INSERT INTO department (name, code, description, location, sort)
+VALUES ('儿科', 'ERKE', '儿童常见病与生长发育咨询', '门诊楼 5 楼', 4);
+-- 运行后查一下 id：SELECT LAST_INSERT_ID(); 假设得到 4</code></pre>
+
+  <p><b>2）加医生（把 department_id 换成上一步的 id）：</b></p>
+  <pre><code>INSERT INTO doctor (department_id, name, title, introduction, specialty, status)
+VALUES (4, '王小明', '主治医师', '从事儿科临床多年', '呼吸道感染、消化不适', 'ON_DUTY');
+-- 运行后查 id：SELECT LAST_INSERT_ID(); 假设得到 7</code></pre>
+
+  <p><b>3）加号源（把 doctor_id / department_id / work_date 换成你自己的）：</b></p>
+  <pre><code>INSERT INTO schedule
+  (doctor_id, department_id, work_date, period, start_time, end_time, total_slots, booked_slots, status)
+VALUES
+  (7, 4, '2026-12-05', 'AM', '08:30:00', '12:00:00', 10, 0, 'OPEN'),
+  (7, 4, '2026-12-05', 'PM', '14:00:00', '17:30:00', 10, 0, 'OPEN');</code></pre>
+
+  <div class="warn">SQL 方式更快，但<b>一旦写错字段可能插入脏数据</b>。新手建议用前面第三节～第五节的表格式操作，更直观、不容易错。</div>
+</div>
+
+<h2>九、一页速记（答辩前扫一眼）</h2>
+
+<div class="grid">
+  <div class="mini"><b>三张表顺序</b><br>department → doctor → schedule，缺一不可</div>
+  <div class="mini"><b>科室 code</b><br>全表唯一，用拼音，别和 NEIKE/WAIKE/KOUQIANG 重复</div>
+  <div class="mini"><b>医生 title</b><br>只能：主任医师 25 / 副主任医师 20 / 主治医师 15</div>
+  <div class="mini"><b>医生 status</b><br>ON_DUTY 在岗 / OFF_DUTY 停诊</div>
+  <div class="mini"><b>号源 period</b><br>AM 上午 / PM 下午，同一天同一时段只能一条</div>
+  <div class="mini"><b>号源必填</b><br>booked_slots=0、status=OPEN、work_date 是将来的日期</div>
+  <div class="mini"><b>起止时间</b><br>上午 08:30:00–12:00:00，下午 14:00:00–17:30:00</div>
+  <div class="mini"><b>别删医生</b><br>下架改 status，别删除，避免破坏历史挂号单</div>
+</div>
+
+<div class="footer">校医院门诊服务系统 · 数据库操作指南 · 配合 Navicat 10 与 MySQL 5.7 使用</div>
+
+</div>
+</body>
+</html>

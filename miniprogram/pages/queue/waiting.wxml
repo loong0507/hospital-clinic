@@ -1,0 +1,74 @@
+<view class="page page-bottom">
+  <view class="notice-bar {{degraded ? 'warn-text' : ''}}">● {{connText}}</view>
+
+  <view wx:if="{{reg}}" class="card">
+    <view class="row between">
+      <view>
+        <view class="strong">{{reg.doctorName}} · {{reg.departmentName}}</view>
+        <view class="muted">就诊时间 {{reg.slotTime}}</view>
+      </view>
+      <text class="tag tag-booked">{{statusText}}</text>
+    </view>
+    <view class="queue-panel">
+      <view class="queue-cell">
+        <view class="queue-num">{{myQueueNo || '--'}}</view>
+        <view class="muted">我的候诊序号</view>
+      </view>
+      <view class="queue-divider"></view>
+      <view class="queue-cell">
+        <view class="queue-num small-num">{{currentNo || '--'}}</view>
+        <view class="muted">当前叫到号</view>
+      </view>
+    </view>
+    <view class="muted" style="text-align:center">请留意叫号提醒，过号后需重新排队</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">就诊进度</view>
+    <view class="timeline">
+      <view wx:for="{{timeline}}" wx:key="key" class="timeline-item">
+        <view class="timeline-dot {{item.state}}"></view>
+        <view class="timeline-text {{item.state}}">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{notices.length}}" class="card">
+    <view class="section-title">叫号提醒</view>
+    <view wx:for="{{notices}}" wx:key="time" class="list-row">
+      <view class="grow">
+        <view class="small">{{item.text}}</view>
+        <view class="muted tiny">{{item.time}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{queueList.length}}" class="card">
+    <view class="section-title">当前队列（演示）</view>
+    <view wx:for="{{queueList}}" wx:key="regId" class="list-row">
+      <view class="queue-order">{{item.queueNo}}</view>
+      <view class="grow" style="margin-left:16rpx">
+        <view class="small">{{item.patientName}} · {{item.doctorName}}</view>
+        <view class="muted tiny">{{item.slotTime}}</view>
+      </view>
+      <text class="tag {{item.status === 'CALLING' ? 'tag-calling' : 'tag-booked'}}">{{item.statusText || item.status}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{isMock}}" class="card">
+    <view class="section-title">医生端流程模拟</view>
+    <view class="muted">按顺序点击，模拟医生端从入队到生成病历报告的完整流程。</view>
+    <view style="display:flex;flex-wrap:wrap;margin-top:16rpx">
+      <button class="btn-ghost btn-sm" style="width:30%;margin:8rpx 1%;font-size:24rpx" data-action="WAITING" bindtap="onMockAction">1 入队候诊</button>
+      <button class="btn-ghost btn-sm" style="width:30%;margin:8rpx 1%;font-size:24rpx" data-action="CALL" bindtap="onMockAction">2 叫号</button>
+      <button class="btn-ghost btn-sm" style="width:30%;margin:8rpx 1%;font-size:24rpx" data-action="SKIP" bindtap="onMockAction">3 过号</button>
+      <button class="btn-ghost btn-sm" style="width:30%;margin:8rpx 1%;font-size:24rpx" data-action="START" bindtap="onMockAction">4 接诊</button>
+      <button class="btn-ghost btn-sm" style="width:30%;margin:8rpx 1%;font-size:24rpx" data-action="FINISH" bindtap="onMockAction">5 完成就诊</button>
+      <button class="btn-ghost btn-sm" style="width:30%;margin:8rpx 1%;font-size:24rpx" bindtap="onMockReset">重置数据</button>
+    </view>
+    <button class="btn-primary btn-sm block" style="margin-top:16rpx" data-action="ALL" bindtap="onMockAction">一键走完（含病历 + 报告）</button>
+    <view class="muted tiny" style="margin-top:12rpx">完成就诊后：就诊记录、报告中心、消息页会同步新增内容。</view>
+  </view>
+
+  <button class="btn-ghost block" bindtap="goList">返回我的预约</button>
+</view>

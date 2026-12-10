@@ -1,0 +1,50 @@
+<view class="page page-bottom">
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:key="key" class="tab {{activeTab === item.key ? 'active' : ''}}" bindtap="onTabChange" data-key="{{item.key}}">{{item.label}}</view>
+  </view>
+
+  <view wx:for="{{list}}" wx:key="regId" class="card">
+    <view class="row between">
+      <view class="row gap8">
+        <text class="strong">{{item.doctorName}}</text>
+        <text class="muted small">{{item.departmentName}}</text>
+      </view>
+      <text class="tag {{item.statusClass}}">{{item.statusText}}</text>
+    </view>
+    <view class="muted" style="margin-top:12rpx">就诊人：{{item.patientName}} · {{item.slotTime}}</view>
+    <view class="muted">挂号单：{{item.regNo}} · 候诊序号 {{item.queueNo || '待分配'}}</view>
+    <view class="row between" style="margin-top:20rpx;padding-top:20rpx;border-top:1rpx solid var(--line)">
+      <view>
+        <text class="muted small">{{item.payStatusText}} · </text>
+        <text class="danger-text strong">¥{{item.amountText}}</text>
+      </view>
+      <view class="row gap12">
+        <text class="primary-text small" bindtap="onDetail" data-id="{{item.regId}}">详情</text>
+        <text wx:if="{{item.canCancel}}" class="danger-text small" bindtap="onCancel" data-id="{{item.regId}}">退号</text>
+        <button wx:if="{{item.status === 'PENDING_PAY'}}" class="btn-primary btn-sm" bindtap="onPay" data-id="{{item.regId}}">去支付</button>
+        <button wx:if="{{item.status === 'BOOKED' || item.status === 'WAITING' || item.status === 'CALLING'}}" class="btn-ghost btn-sm" bindtap="onQueue" data-id="{{item.regId}}">候诊叫号</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!list.length && !loading}}" class="empty">
+    <text class="empty-icon">▤</text>
+    <view>暂无预约记录</view>
+    <button class="btn-ghost btn-sm" style="margin-top:24rpx" bindtap="goBooking">去预约挂号</button>
+  </view>
+
+  <view wx:if="{{showDetail && detail}}" class="toast-cover" bindtap="hideDetail">
+    <view class="modal-sheet" catchtap="noop">
+      <view class="section-title">挂号单详情</view>
+      <view class="detail-row"><view class="label">挂号单号</view><view class="value">{{detail.regNo}}</view></view>
+      <view class="detail-row"><view class="label">就诊人</view><view class="value">{{detail.patientName}}</view></view>
+      <view class="detail-row"><view class="label">科室 / 医生</view><view class="value">{{detail.departmentName}} · {{detail.doctorName}}</view></view>
+      <view class="detail-row"><view class="label">就诊时间</view><view class="value">{{detail.slotTime}}</view></view>
+      <view class="detail-row"><view class="label">状态</view><view class="value">{{detail.statusText}} / {{detail.payStatusText}}</view></view>
+      <view class="detail-row"><view class="label">金额</view><view class="value">¥{{detail.amountText}}</view></view>
+      <view class="detail-row"><view class="label">候诊序号</view><view class="value">{{detail.queueNo || '待分配'}}</view></view>
+      <view class="detail-row"><view class="label">创建时间</view><view class="value">{{detail.createTime}}</view></view>
+      <button class="btn-ghost block" bindtap="hideDetail">关闭</button>
+    </view>
+  </view>
+</view>

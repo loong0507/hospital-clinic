@@ -1,0 +1,6 @@
+/* 首页样式复用 app.wxss 全局设计系统 */
+.notice-swiper { height: 148rpx; margin-bottom: 24rpx; }
+.notice-card { background: #fff; border-radius: 20rpx; padding: 24rpx; box-shadow: 0 4rpx 20rpx rgba(31,45,61,.05); }
+.notice-title { font-size: 28rpx; font-weight: 600; }
+.notice-content { margin-top: 10rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dept-icon { width: 72rpx; height: 72rpx; line-height: 72rpx; text-align: center; border-radius: 18rpx; background: var(--primary-light); color: var(--primary); font-size: 24rpx; font-weight: 600; }

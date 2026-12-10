@@ -1,0 +1,55 @@
+<view class="page">
+  <view class="search-box">
+    <view class="muted">⌕</view>
+    <input class="input grow" value="{{keyword}}" bindinput="onInput" bindconfirm="doSearch" placeholder="搜索科室名称或医生" confirm-type="search" />
+    <view class="tag tag-booked" bindtap="doSearch">搜索</view>
+  </view>
+
+  <view wx:if="{{doctorResults.length}}" class="card">
+    <view class="section-title">医生搜索结果</view>
+    <view wx:for="{{doctorResults}}" wx:key="id" class="list-row" bindtap="goDoctor" data-id="{{item.id}}">
+      <view class="avatar avatar-sm">{{item.initial}}</view>
+      <view class="grow" style="margin-left:16rpx">
+        <view class="row gap8"><text class="strong">{{item.name}}</text><text class="muted small">{{item.title}}</text></view>
+        <view class="muted">{{item.departmentName}} · {{item.specialty}}</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="title">全部科室</view>
+    <view class="muted small">点击科室查看出诊医生</view>
+  </view>
+
+  <view wx:for="{{departments}}" wx:key="id" class="card card-tight">
+    <view class="row between" bindtap="onToggleDoctors" data-id="{{item.id}}">
+      <view class="row gap16">
+        <view class="dept-icon">{{item.name}}</view>
+        <view>
+          <view class="strong">{{item.name}}</view>
+          <view class="muted">{{item.location}} · {{item.description}}</view>
+        </view>
+      </view>
+      <view class="muted">{{expandedId === item.id ? '收起 ▲' : '医生 ▼'}}</view>
+    </view>
+
+    <view wx:if="{{expandedId === item.id}}" class="dept-doctors">
+      <view wx:for="{{deptDoctors}}" wx:for-item="doctor" wx:key="id" class="list-row" bindtap="goDoctor" data-id="{{doctor.id}}">
+        <view class="avatar avatar-sm">{{doctor.initial}}</view>
+        <view class="grow" style="margin-left:16rpx">
+          <view class="row gap8">
+            <text class="strong">{{doctor.name}}</text>
+            <text class="muted small">{{doctor.title}}</text>
+            <text wx:if="{{doctor.status === 'OFF_DUTY'}}" class="tag tag-cancelled">停诊</text>
+          </view>
+          <view class="muted">擅长：{{doctor.specialty}}</view>
+        </view>
+        <view class="arrow">›</view>
+      </view>
+      <view wx:if="{{!deptDoctors.length}}" class="muted" style="padding:24rpx;text-align:center">该科室暂无出诊医生</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!departments.length && !loading}}" class="empty">暂无科室数据</view>
+</view>

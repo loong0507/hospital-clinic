@@ -1,0 +1,34 @@
+<view wx:if="{{report}}" class="page">
+  <view class="card">
+    <view class="row between">
+      <view class="row gap12">
+        <view class="report-icon">{{typeText}}</view>
+        <view>
+          <view class="strong">{{report.title}}</view>
+          <view class="muted tiny">{{report.reportNo}}</view>
+        </view>
+      </view>
+      <text class="tag {{report.status === 'READY' ? 'tag-ready' : 'tag-conflict'}}">{{statusText}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{report.status === 'READY'}}" class="card">
+    <view class="section-title">检查结论</view>
+    <view class="content-text">{{report.summary || '暂无结论摘要'}}</view>
+  </view>
+  <view wx:else class="card empty">
+    <text class="empty-icon">◷</text>
+    <view>报告出具中，请稍后查看</view>
+    <view class="muted tiny">报告出具后会在消息中心通知你</view>
+  </view>
+
+  <view class="card">
+    <view class="detail-row"><view class="label">报告类型</view><view class="value">{{typeText}}</view></view>
+    <view class="detail-row"><view class="label">关联挂号单</view><view class="value">{{report.regId}}</view></view>
+    <view class="detail-row"><view class="label">接诊医生</view><view class="value">{{report.doctorName || '—'}}</view></view>
+    <view class="detail-row"><view class="label">出具时间</view><view class="value">{{report.reportTime || '—'}}</view></view>
+  </view>
+
+  <button wx:if="{{report.status === 'READY'}}" class="btn-primary block" hover-class="btn-hover" bindtap="onOpenFile">查看报告正文</button>
+  <button class="btn-ghost block" bindtap="goList">返回报告列表</button>
+</view>

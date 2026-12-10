@@ -1,0 +1,41 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/registration/list",
+    "pages/message/list",
+    "pages/profile/index",
+    "pages/login/login",
+    "pages/departments/departments",
+    "pages/doctor/detail",
+    "pages/schedule/select",
+    "pages/registration/confirm",
+    "pages/payment/pay",
+    "pages/queue/waiting",
+    "pages/patient/list",
+    "pages/report/list",
+    "pages/report/detail",
+    "pages/record/list"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "校医院门诊服务",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f4f7f9",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#7b8a99",
+    "selectedColor": "#168f86",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/registration/list", "text": "预约" },
+      { "pagePath": "pages/message/list", "text": "消息" },
+      { "pagePath": "pages/profile/index", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

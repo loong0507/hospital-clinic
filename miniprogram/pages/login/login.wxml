@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="login-hero">
+    <view class="logo-mark">校</view>
+    <view class="login-brand">校医院门诊服务</view>
+    <view class="login-sub">面向师生的移动端就医入口</view>
+  </view>
+
+  <view wx:if="{{!stepBind}}" class="card">
+    <view class="section-title">欢迎使用</view>
+    <view class="muted">登录后可查询科室医生、预约挂号、模拟支付、查看检验报告与就诊记录。</view>
+    <button class="btn-primary block" hover-class="btn-hover" bindtap="onWxLogin">微信一键登录</button>
+    <button wx:if="{{isMock}}" class="btn-ghost block" bindtap="onDemoLogin">进入演示账号</button>
+    <view class="divider">说明</view>
+    <view class="muted">当前为{{isMock ? '演示数据模式' : '接口联调模式'}}，演示数据不涉及真实患者信息。</view>
+  </view>
+
+  <view wx:else class="card">
+    <view class="section-title">绑定身份</view>
+    <view class="muted">请填写学号 / 工号与真实姓名，用于就诊身份核验。</view>
+    <view class="form-item">
+      <view class="form-label">身份类型</view>
+      <picker mode="selector" range="{{roles}}" value="{{roleIndex}}" bindchange="onRoleChange">
+        <view class="picker-value">{{roles[roleIndex]}} ›</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <view class="form-label">学号 / 工号</view>
+      <input class="input" data-field="identityNo" value="{{form.identityNo}}" bindinput="onInput" placeholder="请输入学号或工号" />
+    </view>
+    <view class="form-item">
+      <view class="form-label">真实姓名</view>
+      <input class="input" data-field="name" value="{{form.name}}" bindinput="onInput" placeholder="请输入姓名" />
+    </view>
+    <view class="form-item">
+      <view class="form-label">手机号（选填）</view>
+      <input class="input" type="number" data-field="phone" value="{{form.phone}}" bindinput="onInput" placeholder="用于接收就诊提醒" />
+    </view>
+    <button class="btn-primary block" hover-class="btn-hover" bindtap="onBind">提交绑定</button>
+  </view>
+</view>

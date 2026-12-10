@@ -1,0 +1,84 @@
+<view class="page">
+  <view class="hero">
+    <view class="row between">
+      <view>
+        <view class="name">你好，{{profile.name}}</view>
+        <view class="sub">{{roleText}} · 校医院门诊服务</view>
+      </view>
+      <view wx:if="{{isMock}}" class="badge">演示模式</view>
+    </view>
+  </view>
+
+  <view class="search-box" bindtap="onSearch">
+    <view class="muted">⌕</view>
+    <view class="muted grow">搜索科室、医生</view>
+  </view>
+
+  <swiper class="notice-swiper" indicator-dots="{{false}}" autoplay circular interval="4500" duration="400">
+    <swiper-item wx:for="{{notices}}" wx:key="id">
+      <view class="notice-card" bindtap="goNotice">
+        <view class="row gap12">
+          <text class="tag tag-booked">公告</text>
+          <text class="strong">{{item.title}}</text>
+        </view>
+        <view class="muted notice-content">{{item.content}}</view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <view class="grid">
+    <view class="grid-item" bindtap="go" data-url="/pages/departments/departments">
+      <view class="grid-icon">挂</view>
+      <view class="grid-label">预约挂号</view>
+    </view>
+    <view class="grid-item" bindtap="goTab" data-url="/pages/registration/list">
+      <view class="grid-icon">单</view>
+      <view class="grid-label">我的预约</view>
+    </view>
+    <view class="grid-item" bindtap="go" data-url="/pages/report/list">
+      <view class="grid-icon">报</view>
+      <view class="grid-label">报告中心</view>
+    </view>
+    <view class="grid-item" bindtap="go" data-url="/pages/patient/list">
+      <view class="grid-icon">人</view>
+      <view class="grid-label">就诊人</view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="title">常用科室</view>
+    <view class="more" bindtap="go" data-url="/pages/departments/departments">全部 ›</view>
+  </view>
+  <view class="card card-tight">
+    <view wx:for="{{departments}}" wx:key="id" class="list-row" bindtap="goDepartment" data-id="{{item.id}}">
+      <view class="dept-icon">{{item.name}}</view>
+      <view class="grow" style="margin-left:20rpx">
+        <view class="strong">{{item.name}}</view>
+        <view class="muted">{{item.location}} · {{item.description}}</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+    <view wx:if="{{!departments.length && !loading}}" class="empty">暂无科室数据</view>
+  </view>
+
+  <view class="section-head">
+    <view class="title">出诊医生</view>
+    <view class="more" bindtap="go" data-url="/pages/departments/departments">查看医生 ›</view>
+  </view>
+  <view class="card card-tight">
+    <view wx:for="{{doctors}}" wx:key="id" class="list-row" bindtap="goDoctor" data-id="{{item.id}}">
+      <view class="avatar">{{item.initial}}</view>
+      <view class="grow" style="margin-left:20rpx">
+        <view class="row gap8">
+          <text class="strong">{{item.name}}</text>
+          <text class="muted small">{{item.title}}</text>
+          <text wx:if="{{item.status === 'OFF_DUTY'}}" class="tag tag-cancelled">停诊</text>
+        </view>
+        <view class="muted">{{item.departmentName}} · 擅长 {{item.specialty}}</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+  </view>
+
+  <view class="muted" style="text-align:center;margin-top:32rpx">就诊服务演示原型 · 数据仅供展示</view>
+</view>
