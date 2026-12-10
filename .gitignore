@@ -6,5 +6,7 @@ venv/
 db.sqlite3
 .idea/
 .vscode/
+# 微信开发者工具本地私有配置：会覆盖 project.config.json，队友各自生成
+project.private.config.json
 *.log
 media/
