@@ -84,7 +84,7 @@ Django 6.x 更是如此。真正最后一个支持 MySQL 5.7 的是 **Django 4.1
    ```
    这是会话级临时变量，关掉窗口失效；它不是系统全局变量，也不会影响其他程序和 PyCharm。
    （若要用户级永久变量用 `setx`，但本项目不建议——切回 SQLite 时还得删。）
-4. **按顺序重跑**：`2 初始化数据库` → `3 灌入种子数据` → `1 Django服务`。
+4. **按顺序重跑**：`2 初始化数据库` → `3 灌入种子数据` → `6 追加科室医生 seed_extra` → `1 Django服务`。
 5. **Navicat 里看数据**：连接 → `hospital` 库 → 表，能看到 `sys_user / patient / department / doctor / schedule / registration / payment / report / message / medical_record` 共 10 张表，双击 `doctor` 就是 6 位医生的种子数据。
 
 > 常见坑：
